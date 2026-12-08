@@ -1,0 +1,10 @@
+:root{--accent:#4a3fd8;--ink:#1c1c1e;--mute:#6e6e73;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:transparent;overflow:hidden}
+body{font:15px -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:10px}
+.phone{height:100%;aspect-ratio:390/844;max-width:100%;background:#fff;border-radius:40px;position:relative;overflow:hidden;box-shadow:0 0 0 7px #111,0 20px 40px rgba(0,0,0,.18)}
+.stage{position:absolute;left:50%;top:44%;width:72%;transform:translate(-50%,-50%)}
+.stage svg{width:100%;height:auto;overflow:visible;display:block}
+.tag{position:absolute;left:0;right:0;top:calc(44% + 22%);text-align:center;color:var(--mute);font-size:14px;font-weight:500;opacity:0}
+.L{fill:var(--accent);stroke:var(--accent);stroke-width:0;fill-rule:evenodd}
+#berry .lg,#berry .ey,#berry .wg,#berry .arm,#berry .lf{transform-box:view-box}

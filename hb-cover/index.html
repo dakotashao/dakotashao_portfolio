@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Hourberry</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+html,body{height:100%;margin:0}
+body{padding:0;display:block}
+.phone{position:absolute;inset:0;height:auto;width:auto;aspect-ratio:auto;max-width:none;border-radius:0;box-shadow:none;background:#4A3FD8;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;container-type:inline-size;overflow:hidden}
+.stage{position:static;transform:none;width:50cqw;left:auto;top:auto}
+.L{fill:#FFFFFF;stroke:#FFFFFF}
+.tag{position:static;margin-top:3cqw;font:500 1.9cqw/1 Inter,system-ui,sans-serif;color:#F4F3FC}
+body.notag .tag{display:none}
+</style></head><body>
+<script>if(/notag/.test(location.search))document.body.classList.add('notag')</script>
+<script src="shared.js"></script>
+<script>document.getElementById("wm").setAttribute("viewBox","0 0 429 248");{const G=["M193.313 71.5403","M271.513 61.5403","M360.713 71.2403","M262.513 151.44","M369.113 138.94","M200.313 154.24","M115.7 40.2"];
+document.querySelectorAll("#wm .L").forEach(p=>{const subs=p.getAttribute("d").split(/(?=M)/);p.setAttribute("d",subs.filter(s=>!G.some(g=>s.startsWith(g))).join(""))})}
+window.P={ant:200,JD:680,H:90,pk:200,pz:.42,antS:.2,str:.2,landK:420,landZ:.22,imp:4.6,rimp:200,turn:"hop",turnAt:200,TH:340,hopH:14,hopAnt:110,tiltDelay:140,shake:"ripple",edge:640,end:{rot:-8,s:.05,ex:-16,ey:-44}}</script><script src="engine.js"></script>
+<script>/* play again each time the cover comes back into view */
+(function(){let seen=1;new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!seen)postMessage({type:"play"},"*");seen=v}).observe(document.body)})();</script>
+</body></html>
