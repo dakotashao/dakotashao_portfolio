@@ -698,6 +698,9 @@ kbd { font-family: var(--sans); font-size: 10px; background: var(--card); border
 #app .cs24 .steps li.on button::after{display:none}
 @media (max-width:560px){#app .cs24 .demo{grid-template-columns:1fr;padding:40px 20px}
 #app .cs24 .phone{width:232px}}
+#app .cs24 .ly-did{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+#app .cs24 .ly-did li{position:relative;padding-left:18px;font-size:16px;line-height:24px;color:var(--body)}
+#app .cs24 .ly-did li::before{content:"";position:absolute;left:2px;top:10px;width:5px;height:5px;border-radius:50%;background:rgba(var(--ink-rgb),.3)}
 #app .cs24 .ly-nda{font-size:13px;line-height:18px;color:rgba(var(--ink-rgb),.4);margin-top:12px}
 #app .cs24 .ly-flows{max-width:720px;margin:32px auto 0;display:flex;flex-direction:column;gap:56px}
 #app .cs24 .ly-card{background:var(--frame);border-radius:16px;padding:40px 32px 20px;display:flex;flex-direction:column;align-items:center;gap:16px}
@@ -2450,13 +2453,21 @@ ${SHOW.howIWork ? `
   <section class="text sec">
     <p class="label" id="sec-overview">Overview</p>
     <h2>An enterprise research platform for a large hospital</h2>
-    <p class="body">Lingyi helps doctors run clinical research: find patients for a study, review each patient’s history, and read the papers behind it. I worked across the platform, turning complex requirements into complete flows engineers could apply directly, and compiled the component library used in the live product.</p>
+    <p class="body">Lingyi helps doctors run clinical research: find patients for a study, review each patient’s history, and read the papers behind it.</p>
     <p class="ly-nda">Shown with limited detail under NDA.</p>
   </section>
 
   <section class="text sec">
-    <p class="label" id="sec-features">Features</p>
-    <h2>Two flows, end to end</h2>
+    <p class="label" id="sec-what-i-did">What I did</p>
+    <ul class="ly-did">
+      <li>Turned complex B2B requirements into complete flows engineers could apply directly, within a fixed timeline.</li>
+      <li>Aligned with engineers and the PM to compile the component library actually used in the live product.</li>
+      <li>Took part in testing and design walkthroughs before release.</li>
+    </ul>
+  </section>
+
+  <section class="text sec">
+    <p class="label" id="sec-work">Work</p>
   </section>
 
   <div class="ly-flows">
@@ -2747,7 +2758,7 @@ ${SHOW.howIWork ? `
   </section>
   <figure class="fig pzf" id="pzf" aria-label="Six pieces, each with its own joint, close into one illustration"><div class="pz"><span class="pp" style="left:0.074%;width:22.157%;--i:0"><img class="c" src="img/wl/pc-0.webp" alt=""><img class="p" src="img/wl/pz-0.webp" alt=""></span><span class="pp" style="left:16.728%;width:22.6%;--i:1"><img class="c" src="img/wl/pc-1.webp" alt=""><img class="p" src="img/wl/pz-1.webp" alt=""></span><span class="pp" style="left:33.383%;width:20.827%;--i:2"><img class="c" src="img/wl/pc-2.webp" alt=""><img class="p" src="img/wl/pz-2.webp" alt=""></span><span class="pp" style="left:49.926%;width:21.935%;--i:3"><img class="c" src="img/wl/pc-3.webp" alt=""><img class="p" src="img/wl/pz-3.webp" alt=""></span><span class="pp" style="left:66.691%;width:22.267%;--i:4"><img class="c" src="img/wl/pc-4.webp" alt=""><img class="p" src="img/wl/pz-4.webp" alt=""></span><span class="pp" style="left:83.383%;width:16.544%;--i:5"><img class="c" src="img/wl/pc-5.webp" alt=""><img class="p" src="img/wl/pz-5.webp" alt=""></span></div></figure>
 </div>` };
-  const CUSTOM_SECS = { lingyi: ["Overview", "Features"], wildlink: ["Overview", "Problem", "Design goal", "Prototype", "Exhibition", "Field research", "Design decisions"], btob: ["Overview", "Problem", "Key findings", "Design goal", "Design decisions", "Design system", "Outcome", "Reflection"] };
+  const CUSTOM_SECS = { lingyi: ["Overview", "What I did", "Work"], wildlink: ["Overview", "Problem", "Design goal", "Prototype", "Exhibition", "Field research", "Design decisions"], btob: ["Overview", "Problem", "Key findings", "Design goal", "Design decisions", "Design system", "Outcome", "Reflection"] };
   function wlMount(root) {
     const addEventListener = (t, f, o) => { const h = (e) => { if (!root.isConnected) { window.removeEventListener(t, h, o); return; } f(e); }; window.addEventListener(t, h, o); };
 
