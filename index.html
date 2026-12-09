@@ -703,13 +703,13 @@ kbd { font-family: var(--sans); font-size: 10px; background: var(--card); border
 #app .cs24 .ly-did li::before{content:"";position:absolute;left:2px;top:10px;width:5px;height:5px;border-radius:50%;background:rgba(var(--ink-rgb),.3)}
 #app .cs24 .ly-nda{font-size:13px;line-height:18px;color:rgba(var(--ink-rgb),.4);margin-top:12px}
 #app .cs24 .ly-flows{max-width:720px;margin:32px auto 0;display:flex;flex-direction:column;gap:56px}
-#app .cs24 .ly-card{background:var(--frame);border-radius:16px;padding:40px 32px 20px;display:flex;flex-direction:column;align-items:center;gap:16px}
-#app .cs24 .ly-card video{display:block;width:100%;aspect-ratio:16/10;border-radius:6px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08),0 10px 28px rgba(0,0,0,.07)}
+#app .cs24 .ly-card{background:#f3f3f1;border-radius:16px;padding:0 0 20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:16px}
+#app .cs24 .ly-mon{position:relative;width:100%}#app .cs24 .ly-mon img{display:block;width:100%;height:auto}#app .cs24 .ly-mon video{position:absolute;left:15%;top:13.818%;width:70%;height:63.636%;object-fit:cover;display:block;background:#fff;border-radius:1px}
 #app .cs24 .ly-cap{font-size:13px;line-height:18px;color:rgba(var(--ink-rgb),.4)}
 #app .cs24 .ly-ft{margin-top:24px}
 #app .cs24 .ly-ft h3{font-size:16px;line-height:24px;font-weight:500;letter-spacing:-.015em}
 #app .cs24 .ly-ft p{font-size:15px;line-height:22.5px;color:var(--body);margin-top:4px}
-@media (max-width:640px){#app .cs24 .ly-card{padding:20px 12px 14px;border-radius:12px}}
+@media (max-width:640px){#app .cs24 .ly-card{padding:0 0 14px;border-radius:12px}}
 #app .cs24 .flows{max-width:720px;margin:48px auto 0;display:flex;flex-direction:column;gap:48px}
 #app .cs24 .flow{display:grid;grid-template-columns:432px minmax(0,1fr);gap:36px;align-items:end}
 #app .cs24 .flow .demo{max-width:none;margin:0;aspect-ratio:1;padding:0;gap:14px;justify-content:center}
@@ -2501,11 +2501,11 @@ ${SHOW.howIWork ? `
 
   <div class="ly-flows">
     <div class="ly-flow">
-      <div class="ly-card"><video src="img/lingyi/timeline.mp4" poster="img/lingyi/timeline.webp" autoplay muted loop playsinline preload="metadata" aria-label="Searching a patient timeline, bringing a covered record to the front, and narrowing the time range"></video><p class="ly-cap">Patient timeline</p></div>
+      <div class="ly-card"><div class="ly-mon"><img src="img/lingyi/monitor.webp" alt="" loading="lazy"><video src="img/lingyi/timeline.mp4" poster="img/lingyi/timeline.webp" autoplay muted loop playsinline preload="metadata" aria-label="Searching a patient timeline, bringing a covered record to the front, and narrowing the time range"></video></div><p class="ly-cap">Patient timeline</p></div>
       <div class="text ly-ft"><h3>Search a patient’s timeline.</h3><p>Each row is one type of record. Search a row to filter it, hover to bring a hidden card forward, and drag the bar above to zoom into a few months.</p></div>
     </div>
     <div class="ly-flow">
-      <div class="ly-card"><video src="img/lingyi/literature.mp4" poster="img/lingyi/literature.webp" autoplay muted loop playsinline preload="metadata" aria-label="Importing a paper and reading it next to an AI summary with linked sources and suggested questions"></video><p class="ly-cap">AI literature reading</p></div>
+      <div class="ly-card"><div class="ly-mon"><img src="img/lingyi/monitor.webp" alt="" loading="lazy"><video src="img/lingyi/literature.mp4" poster="img/lingyi/literature.webp" autoplay muted loop playsinline preload="metadata" aria-label="Importing a paper and reading it next to an AI summary with linked sources and suggested questions"></video></div><p class="ly-cap">AI literature reading</p></div>
       <div class="text ly-ft"><h3>Read a paper with AI.</h3><p>The paper stays on the left and the AI summary on the right. Each point in the summary is numbered, and clicking a number jumps to the sentence it came from.</p></div>
     </div>
   </div>
