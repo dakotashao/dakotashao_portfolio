@@ -3464,7 +3464,7 @@ function run(){
     const d = e.data || {}, df = pgEl("pg-d-frame");
     if (d.type === "search") return pgSearch();
     const cardOf = (src) => [...document.querySelectorAll(".pg-card")].find((c) => c.querySelector("iframe")?.contentWindow === src);
-    if (d.type === "demo-avail") { const btn = e.source === df.contentWindow ? pgEl("pg-d-play") : cardOf(e.source)?.querySelector(".play"); if (btn) btn.hidden = !d.on; }
+    if (d.type === "demo-avail") { const btn = e.source === df.contentWindow ? pgEl("pg-d-play") : cardOf(e.source)?.querySelector(".play"); if (btn) btn.hidden = !d.on; if (d.on) e.source.postMessage({ type: "demo", on: true }, "*"); }
     if (d.type === "demo-state") { if (e.source === df.contentWindow) pgSetPlay(pgEl("pg-d-play"), d.on); else pgSetPlay(pg.frames.get(e.source), d.on); }
     if (d.type === "open-detail" && e.source !== df.contentWindow) { const card = cardOf(e.source); if (card) pgOpen(+card.dataset.i); }
   });
