@@ -2381,15 +2381,10 @@ body.pg-scrolled .pg-search { background: color-mix(in srgb, var(--card) 86%, tr
 .hfc.hbi{position:absolute;inset:0;background:#4A3FD8}.hbi iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}
 /* home Projects: two per row, a little wider than the rest of the page */
 .projects.hp{max-width:1160px;column-gap:28px}
-/* card 3: small type line above a bigger name */
+/* card 3: same hover tags; bigger name, quieter picture corners */
 .projects.hp .shot{border-radius:8px}
-.projects.hp .shot .meta{display:none}
-.projects.hp .proj::before{content:attr(data-k);display:block;order:2}
-.projects.hp .proj{display:flex;flex-direction:column}
-.projects.hp .proj .shot{order:1}
-.projects.hp .proj::before{margin-top:18px;font-size:13px;color:var(--muted)}
-.projects.hp .proj h4{order:3;margin-top:4px;font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
-.projects.hp .proj p{order:4;margin-top:6px;font-size:15px}
+.projects.hp .proj h4{margin-top:18px;font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.projects.hp .proj p{margin-top:6px;font-size:15px}
 </style>
 </head>
 <body>
@@ -4138,5 +4133,5 @@ setInterval(function(){var el=document.querySelector('.cs-soon .cs-art .hfc');if
 document.addEventListener('click',e=>{const b=e.target.closest('.hbf-list button');if(!b)return;const f=b.closest('.hbf');f.dataset.held=1;pick(f,+b.dataset.i)});
 setInterval(()=>document.querySelectorAll('.hbf:not([data-held])').forEach(f=>{const n=f.querySelectorAll('.hbf-scr img').length;pick(f,((+f.dataset.i||0)+1)%n)}),3200)})();</script>
 <script>(function(){const fit=()=>{const nav=document.querySelector('.works-map'),vw=document.documentElement.clientWidth;let L=0;if(nav&&getComputedStyle(nav).display!='none'){const nl=nav.querySelector('.wm-list')||nav;let r=0;[...nav.querySelectorAll('a')].forEach(e=>{r=Math.max(r,e.getBoundingClientRect().right)});L=Math.ceil(r)+32}const R=L?32:16;if(!L)L=16;const av=vw-L-R,W=Math.min(1200,av),X=Math.max(L,(vw-W)/2);document.querySelectorAll('.hbfull').forEach(f=>{const p=f.parentElement.getBoundingClientRect();f.style.setProperty('--hbx',(X-p.left)+'px');f.style.setProperty('--hbw',W+'px')});const a=document.querySelector('.works-map');if(a){const q=a.getBoundingClientRect();a.classList.toggle('hbhide',false&&[...document.querySelectorAll('.hbfull')].some(f=>{const r=f.getBoundingClientRect();return r.top<q.bottom&&r.bottom>q.top}))}};addEventListener('resize',fit);addEventListener('scroll',fit,{passive:true});new MutationObserver(fit).observe(document.body,{childList:true,subtree:true});setInterval(fit,500);fit()})();</script>
-<script>addEventListener('load',()=>{const f=()=>document.querySelectorAll('#works-list .proj').forEach(a=>{if(a.dataset.k)return;const t=[...a.querySelectorAll('.meta .chip')].map(c=>c.textContent).filter(x=>!/coming soon/i.test(x)).join(' · ');a.dataset.k=t});f();new MutationObserver(f).observe(document.body,{childList:true,subtree:true})})</script></body>
+</body>
 </html>
