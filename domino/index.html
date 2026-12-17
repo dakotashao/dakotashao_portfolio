@@ -87,7 +87,7 @@ html, body { overscroll-behavior: none; touch-action: none; -webkit-touch-callou
   const st = document.getElementById('stage'), W = 380, H = 190;
   function fit() {
     const vw = innerWidth, vh = innerHeight;
-    const s = Math.min(vw * 0.78 / W, vh * 0.8 / H);
+    const s = Math.min(vw * 0.7 / W, vh * 0.72 / H);
     KIT.scale = s;
     st.style.left = Math.round((vw - W * s) / 2) + 'px';
     st.style.top = Math.round((vh - H * s) / 2) + 'px';
