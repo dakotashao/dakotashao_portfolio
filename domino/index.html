@@ -20,10 +20,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #F4F4F4; ove
 .track.anim { transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
 .slide { position: relative; flex: 0 0 100vw; height: 100%; }
 /* the prototype fills the middle; the strips at the sides (and the bottom bar) are where you swipe */
-.slide iframe { position: absolute; left: 8vw; right: 8vw; top: max(10px, env(safe-area-inset-top)); bottom: 34px; width: 84vw; height: calc(100% - 34px - max(10px, env(safe-area-inset-top))); border: 0; background: transparent; }
-.bar { position: fixed; left: 0; right: 0; bottom: max(8px, env(safe-area-inset-bottom)); display: flex; justify-content: center; align-items: center; gap: 10px; color: #8a8d93; pointer-events: none; }
-.bar b { font-weight: 500; color: #17181b; }
-.nav { position: fixed; top: 50%; width: 36px; height: 36px; margin-top: -18px; border: 0; border-radius: 18px; background: rgba(23,24,27,.05); color: #62666d; display: grid; place-items: center; cursor: pointer; z-index: 3; }
+.slide iframe { position: absolute; left: 8vw; right: 8vw; top: max(10px, env(safe-area-inset-top)); bottom: 0; width: 84vw; height: calc(100% - max(10px, env(safe-area-inset-top))); border: 0; background: transparent; }
+.nav { position: fixed; top: 50%; width: 28px; height: 28px; margin-top: -14px; border: 0; border-radius: 14px; background: rgba(23,24,27,.05); color: #62666d; display: grid; place-items: center; cursor: pointer; z-index: 3; }
 .nav.prev { left: max(10px, env(safe-area-inset-left)); } .nav.next { right: max(10px, env(safe-area-inset-right)); }
 .nav[disabled] { opacity: 0; pointer-events: none; }
 .fs-btn { position: fixed; right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); z-index: 5; width: 36px; height: 36px; border: 0; border-radius: 18px; background: rgba(23,24,27,.05); color: #62666d; display: grid; place-items: center; cursor: pointer; }
@@ -32,21 +30,18 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #F4F4F4; ove
 </style>
 </head><body>
 <div class="track" id="track"></div>
-<button class="nav prev" id="prev" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-<button class="nav next" id="next" aria-label="Next"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-<div class="bar"><b id="nm"></b><span id="ct"></span></div>
-<button class="fs-btn" id="fsb" aria-label="Full screen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-<div class="fs-tip" id="fst" hidden>iPhone 的浏览器不能全屏。点分享按钮 → 添加到主屏幕，再从主屏幕的图标打开，就是全屏。</div>
+<button class="nav prev" id="prev" aria-label="Previous"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="nav next" id="next" aria-label="Next"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 <script>
 // the five she picked, in her order. zoom = a little bigger where the stage has a lot of air.
 const ITEMS = [
-  ["Domino Slider", "rotation-slider--dominoes-drag", 1.2],
-  ["Rope Slider", "weight-sliders--offline-downloads", 1.4],
-  ["Lever Slider", "weight-sliders--lever-visible", 1.45],
-  ["Balance Slider", "weight-sliders--balance-visible", 1.45],
-  ["Information Has Weight", "information-has-weight", 2.9],
+  ["Domino Slider", "rotation-slider--dominoes-drag", 1.09],
+  ["Rope Slider", "weight-sliders--offline-downloads", 1.27],
+  ["Lever Slider", "weight-sliders--lever-visible", 1.32],
+  ["Balance Slider", "weight-sliders--balance-visible", 1.32],
+  ["Information Has Weight", "information-has-weight", 2.64],
 ];
-const track = document.getElementById('track'), nm = document.getElementById('nm'), ct = document.getElementById('ct');
+const track = document.getElementById('track');
 const prev = document.getElementById('prev'), next = document.getElementById('next');
 const slides = ITEMS.map(() => { const d = document.createElement('div'); d.className = 'slide'; track.appendChild(d); return d; });
 let cur = +(new URLSearchParams(location.search).get('i') || 0);
@@ -66,7 +61,6 @@ function show(i, anim = true) {
   cur = Math.max(0, Math.min(ITEMS.length - 1, i));
   track.classList.toggle('anim', anim);
   track.style.transform = 'translateX(' + (-cur * innerWidth) + 'px)';
-  nm.textContent = ITEMS[cur][0]; ct.textContent = (cur + 1) + ' / ' + ITEMS.length;
   prev.disabled = cur === 0; next.disabled = cur === ITEMS.length - 1;
   load();
 }
@@ -86,20 +80,5 @@ track.addEventListener('pointerup', end); track.addEventListener('pointercancel'
 document.addEventListener('gesturestart', e => e.preventDefault());
 show(cur, false);
 
-// full screen: Android / iPad / desktop go full screen; iPhone gets the Home Screen tip
-(function () {
-  const b = document.getElementById('fsb'), tip = document.getElementById('fst'), d = document.documentElement;
-  const standalone = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
-  const canFs = !!(d.requestFullscreen || d.webkitRequestFullscreen);
-  const sync = () => { b.hidden = standalone || !!(document.fullscreenElement || document.webkitFullscreenElement); if (b.hidden) tip.hidden = true; };
-  b.addEventListener('click', () => {
-    if (canFs) {
-      const r = d.requestFullscreen ? d.requestFullscreen({ navigationUI: 'hide' }) : d.webkitRequestFullscreen();
-      Promise.resolve(r).then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => { tip.hidden = false; });
-    } else tip.hidden = !tip.hidden;
-  });
-  addEventListener('pointerdown', e => { if (!b.contains(e.target)) tip.hidden = true; });
-  document.addEventListener('fullscreenchange', sync); document.addEventListener('webkitfullscreenchange', sync); sync();
-})();
 </script>
 </body></html>
