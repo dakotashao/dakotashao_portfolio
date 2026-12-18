@@ -40,7 +40,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #F4F4F4; ove
 // the five she picked, in her order. zoom = a little bigger where the stage has a lot of air.
 const ITEMS = [
   ["Domino Slider", "rotation-slider--dominoes-drag", 1.09],
-  ["Rope Slider", "weight-sliders--offline-downloads", 1.27],
+  ["Rope Slider", "weight-sliders--offline-downloads", 1.18],
   ["Lever Slider", "weight-sliders--lever-visible", 1.32],
   ["Balance Slider", "weight-sliders--balance-visible", 1.32],
   ["Information Has Weight", "information-has-weight", 2.64],
@@ -87,13 +87,18 @@ function fitFrame(fr) {
 
 // demo: ▶ plays each prototype's own demo, then moves on to the next one, round and round, until stopped or touched
 const play = document.getElementById('play');
-let auto = false, playing = false, timer = 0;
+let auto = true, playing = false, timer = 0, idle = 0, held = false;   // plays by itself from the start
 function curFrame() { return slides[cur] && slides[cur].firstChild; }
 function send(f, on) { try { f && f.contentWindow.postMessage({ type: 'demo', on }, '*'); } catch (e) {} }
 function sync() { play.classList.toggle('on', auto); }
 function startDemo() { const f = curFrame(); if (!auto || !f || !f.dataset.ready) return; clearTimeout(timer); timer = setTimeout(() => { if (auto) send(f, true); }, 500); }
-function stopAuto() { if (!auto) return; auto = false; clearTimeout(timer); if (playing) send(curFrame(), false); playing = false; sync(); }
-play.onclick = () => { if (auto) return stopAuto(); auto = true; sync(); startDemo(); };
+// a touch pauses it; after 8 s with no touch it carries on. The ■ button stops it until ▶ is pressed again.
+function stopAuto(byButton) {
+  clearTimeout(idle); if (byButton) held = true;
+  if (auto) { auto = false; clearTimeout(timer); if (playing) send(curFrame(), false); playing = false; sync(); }
+  if (!held) idle = setTimeout(() => { auto = true; sync(); startDemo(); }, 8000);
+}
+play.onclick = () => { if (auto) return stopAuto(true); held = false; clearTimeout(idle); auto = true; sync(); startDemo(); };
 addEventListener('message', e => {
   const d = e.data || {}, f = curFrame();
   if (d.type !== 'demo-state' || !f || e.source !== f.contentWindow) return;
@@ -123,7 +128,7 @@ const end = () => { if (x0 === null) return; x0 = null;
   if (Math.abs(dx) > Math.min(60, innerWidth * 0.12)) show(cur + (dx < 0 ? 1 : -1)); else show(cur); };
 track.addEventListener('pointerup', end); track.addEventListener('pointercancel', end);
 document.addEventListener('gesturestart', e => e.preventDefault());
-show(cur, false);
+show(cur, false); sync();
 
 </script>
 </body></html>
