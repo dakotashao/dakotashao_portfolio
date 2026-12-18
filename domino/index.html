@@ -24,12 +24,16 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #F4F4F4; ove
 .nav { position: fixed; top: 50%; width: 28px; height: 28px; margin-top: -14px; border: 0; border-radius: 14px; background: rgba(23,24,27,.05); color: #62666d; display: grid; place-items: center; cursor: pointer; z-index: 3; }
 .nav.prev { left: max(10px, env(safe-area-inset-left)); } .nav.next { right: max(10px, env(safe-area-inset-right)); }
 .nav[disabled] { opacity: 0; pointer-events: none; }
+.slide iframe.fit { transform-origin: 0 0; }
+.play { position: fixed; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); width: 28px; height: 28px; margin-left: -14px; border: 0; border-radius: 14px; background: rgba(23,24,27,.05); color: #62666d; display: grid; place-items: center; cursor: pointer; z-index: 3; }
+.play .i-stop, .play.on .i-play { display: none; } .play.on .i-stop { display: block; }
 .fs-btn { position: fixed; right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); z-index: 5; width: 36px; height: 36px; border: 0; border-radius: 18px; background: rgba(23,24,27,.05); color: #62666d; display: grid; place-items: center; cursor: pointer; }
 .fs-btn[hidden], .fs-tip[hidden] { display: none; }
 .fs-tip { position: fixed; right: max(12px, env(safe-area-inset-right)); top: calc(max(12px, env(safe-area-inset-top)) + 44px); z-index: 5; max-width: 260px; padding: 10px 14px; border-radius: 14px; background: #fff; box-shadow: 0 8px 24px -8px rgba(26,28,36,.25); }
 </style>
 </head><body>
 <div class="track" id="track"></div>
+<button class="play" id="play" aria-label="Demo"><svg class="i-play" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg><svg class="i-stop" width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg></button>
 <button class="nav prev" id="prev" aria-label="Previous"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button class="nav next" id="next" aria-label="Next"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 <script>
@@ -52,25 +56,66 @@ function load() {
     const near = Math.abs(i - cur) <= 1, f = s.firstChild;
     if (near && !f) {
       const [name, slug, z] = ITEMS[i], fr = document.createElement('iframe');
-      fr.src = '../pg/' + slug + '.html?max=10' + (z ? '&zoom=' + z : '');
+      fr.dataset.z = z || 1;
+      // drawn at 1:1 inside the frame (Safari mis-places SVG under a CSS-scaled page); the frame itself is scaled
+      fr.src = '../pg/' + slug + '.html?pad=0&max=1&zoom=1';
+      fr.addEventListener('load', () => {
+        fitFrame(fr); fr.dataset.ready = 1;
+        // a real finger on the prototype stops the auto demo
+        try { fr.contentWindow.addEventListener('pointerdown', e => { if (e.isTrusted) stopAuto(); }, true); } catch (e) {}
+        if (i === cur && auto) startDemo();
+      });
       fr.title = name; fr.setAttribute('allow', 'autoplay'); s.appendChild(fr);
     } else if (!near && f) f.remove();
   });
 }
+const probe = document.createElement('i'); probe.style.cssText = 'position:fixed;top:max(10px, env(safe-area-inset-top));left:0;width:0;height:0;visibility:hidden'; document.body.appendChild(probe);
+function fitFrame(fr) {
+  let st; try { st = fr.contentDocument.getElementById('stage'); } catch (e) {}
+  if (!st) return;
+  const W = +st.dataset.w, H = +st.dataset.h, p = +(st.dataset.pad || 0), z = +fr.dataset.z;
+  const top = Math.max(10, probe.getBoundingClientRect().top);
+  const sw = innerWidth * 0.84, sh = innerHeight - top;
+  const k = Math.min((sw - p * 2) / W, (sh - p * 2) / H, 10) * z;          // same size as before
+  const iw = Math.max(Math.ceil(sw / k), W), ih = Math.max(Math.ceil(sh / k), H);   // never smaller than the stage, so it stays at 1:1
+  const dx = (iw * k - sw) / 2, dy = (ih * k - sh) / 2;
+  fr.classList.add('fit');
+  Object.assign(fr.style, { left: (innerWidth * 0.08 - dx) + 'px', top: (top - dy) + 'px', right: 'auto', bottom: 'auto',
+    width: iw + 'px', height: ih + 'px', transform: 'scale(' + k + ')',
+    clipPath: 'inset(' + (dy / k) + 'px ' + (dx / k) + 'px)' });   // only the slot shows and takes touches
+}
+
+// demo: ▶ plays each prototype's own demo, then moves on to the next one, round and round, until stopped or touched
+const play = document.getElementById('play');
+let auto = false, playing = false, timer = 0;
+function curFrame() { return slides[cur] && slides[cur].firstChild; }
+function send(f, on) { try { f && f.contentWindow.postMessage({ type: 'demo', on }, '*'); } catch (e) {} }
+function sync() { play.classList.toggle('on', auto); }
+function startDemo() { const f = curFrame(); if (!auto || !f || !f.dataset.ready) return; clearTimeout(timer); timer = setTimeout(() => { if (auto) send(f, true); }, 500); }
+function stopAuto() { if (!auto) return; auto = false; clearTimeout(timer); if (playing) send(curFrame(), false); playing = false; sync(); }
+play.onclick = () => { if (auto) return stopAuto(); auto = true; sync(); startDemo(); };
+addEventListener('message', e => {
+  const d = e.data || {}, f = curFrame();
+  if (d.type !== 'demo-state' || !f || e.source !== f.contentWindow) return;
+  playing = d.on;
+  if (!d.on && auto) { clearTimeout(timer); timer = setTimeout(() => { if (auto) go((cur + 1) % ITEMS.length); }, 700); }
+});
+function go(i) { show(i); startDemo(); }
 function show(i, anim = true) {
+  if (i !== cur && playing) { send(curFrame(), false); playing = false; }
   cur = Math.max(0, Math.min(ITEMS.length - 1, i));
   track.classList.toggle('anim', anim);
   track.style.transform = 'translateX(' + (-cur * innerWidth) + 'px)';
   prev.disabled = cur === 0; next.disabled = cur === ITEMS.length - 1;
   load();
 }
-prev.onclick = () => show(cur - 1); next.onclick = () => show(cur + 1);
-addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
-addEventListener('resize', () => show(cur, false));
+prev.onclick = () => { stopAuto(); show(cur - 1); }; next.onclick = () => { stopAuto(); show(cur + 1); };
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') { stopAuto(); show(cur + 1); } if (e.key === 'ArrowLeft') { stopAuto(); show(cur - 1); } });
+addEventListener('resize', () => { show(cur, false); slides.forEach(d => d.firstChild && fitFrame(d.firstChild)); });
 
 // swipe: starts anywhere outside a prototype (iframes keep their own touches); the page follows the finger
 let x0 = null, y0 = 0, dx = 0;
-track.addEventListener('pointerdown', e => { if (e.target.tagName === 'IFRAME') return; x0 = e.clientX; y0 = e.clientY; dx = 0; track.classList.remove('anim'); track.setPointerCapture(e.pointerId); });
+track.addEventListener('pointerdown', e => { if (e.target.tagName === 'IFRAME') return; stopAuto(); x0 = e.clientX; y0 = e.clientY; dx = 0; track.classList.remove('anim'); track.setPointerCapture(e.pointerId); });
 track.addEventListener('pointermove', e => { if (x0 === null) return; dx = e.clientX - x0;
   const edge = (cur === 0 && dx > 0) || (cur === ITEMS.length - 1 && dx < 0) ? 0.3 : 1;
   track.style.transform = 'translateX(' + (-cur * innerWidth + dx * edge) + 'px)'; });
