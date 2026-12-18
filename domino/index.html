@@ -91,7 +91,18 @@ let auto = true, playing = false, timer = 0, idle = 0, held = false;   // plays 
 function curFrame() { return slides[cur] && slides[cur].firstChild; }
 function send(f, on) { try { f && f.contentWindow.postMessage({ type: 'demo', on }, '*'); } catch (e) {} }
 function sync() { play.classList.toggle('on', auto); }
-function startDemo() { const f = curFrame(); if (!auto || !f || !f.dataset.ready) return; clearTimeout(timer); timer = setTimeout(() => { if (auto) send(f, true); }, 500); }
+// keeps asking until the prototype answers that its demo is running (a message can be lost while a page is still waking up)
+function startDemo() {
+  clearTimeout(timer); let tries = 0;
+  const ask = () => {
+    if (!auto || playing) return;
+    const f = curFrame(); let ok = false;
+    try { ok = !!(f && f.contentWindow.KIT && f.contentDocument.readyState === 'complete'); } catch (e) {}
+    if (ok) { if (!f.dataset.ready) { fitFrame(f); f.dataset.ready = 1; } send(f, true); }
+    if (++tries < 40) timer = setTimeout(ask, ok ? 1200 : 250);
+  };
+  timer = setTimeout(ask, 500);
+}
 // a touch pauses it; after 8 s with no touch it carries on. The ■ button stops it until ▶ is pressed again.
 function stopAuto(byButton) {
   clearTimeout(idle); if (byButton) held = true;
@@ -103,6 +114,7 @@ addEventListener('message', e => {
   const d = e.data || {}, f = curFrame();
   if (d.type !== 'demo-state' || !f || e.source !== f.contentWindow) return;
   playing = d.on;
+  if (d.on) clearTimeout(timer);
   if (!d.on && auto) { clearTimeout(timer); timer = setTimeout(() => { if (auto) go((cur + 1) % ITEMS.length); }, 700); }
 });
 function go(i) { show(i); startDemo(); }
