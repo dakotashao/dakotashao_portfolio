@@ -2445,6 +2445,51 @@ html.f-nk .nk-card b { font-weight: 500 !important; }
 #nav[data-nv="D"] .nv-toc { margin-top: 22px; }
 #nav[data-nv="D"] .nv-toc a { font-size: 13px; line-height: 17px; padding: 4px 0; color: #b5b5b5; }
 #nav[data-nv="D"] .nv-toc a.on, #nav[data-nv="D"] .nv-toc a:hover { color: var(--ink); }
+
+/* E · app sidebar (grouped rows, small labels, a grey column) */
+html:has(#nav[data-nv="E"]) { --side: 248px; }
+#nav[data-nv="E"] { background: #f4f4f4; padding: 28px 14px 24px !important; }
+#nav[data-nv="E"] .n-top { padding: 0 10px; }
+#nav[data-nv="E"] .n-me { font-size: 17px !important; line-height: 22px; }
+#nav[data-nv="E"] .nv-app { margin-top: 36px; display: flex; flex-direction: column; gap: 22px; }
+#nav[data-nv="E"] .nv-lab { padding: 0 10px 6px; font-size: 12px; line-height: 16px; color: var(--faint); letter-spacing: 0; }
+#nav[data-nv="E"] .nv-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; font-size: 14px; line-height: 18px; color: #3a3a3a; letter-spacing: 0; transition: background-color .15s; position: relative; }
+#nav[data-nv="E"] .nv-row img { width: 20px; height: 20px; border-radius: 5px; object-fit: cover; flex: none; }
+#nav[data-nv="E"] .nv-row i { margin-left: auto; font-style: normal; color: #b0b0b0; font-size: 12px; }
+#nav[data-nv="E"] .nv-row:hover { background: #ebebeb; }
+#nav[data-nv="E"] .nv-row.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+#nav[data-nv="E"] .nv-backrow { color: var(--faint); }
+#nav[data-nv="E"] .nv-toc { position: relative; padding: 0; margin: 0; }
+#nav[data-nv="E"] .nv-toc .nk-ind { display: block; position: absolute; left: 0; right: 0; top: 0; background: #fff; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.05); transition: transform .4s cubic-bezier(.2,.7,.2,1), height .4s; }
+#nav[data-nv="E"] .nv-toc a.nv-row { color: #8a8a8a; }
+#nav[data-nv="E"] .nv-toc a.nv-row:hover { background: none; color: var(--ink); }
+#nav[data-nv="E"] .nv-toc a.nv-row.on { background: none; box-shadow: none; color: var(--ink); }
+
+/* F · quiet rail (narrow, tiny grey words, one dot) */
+html:has(#nav[data-nv="F"]) { --side: 196px; }
+#nav[data-nv="F"] .n-me { font-size: 15px !important; line-height: 20px; }
+#nav[data-nv="F"] .nv-tag { margin-top: 4px; font-size: 13px; line-height: 17px; color: var(--faint); letter-spacing: 0; }
+#nav[data-nv="F"] .nv-rail { margin-top: 140px; display: flex; flex-direction: column; }
+#nav[data-nv="F"] .nv-w { position: relative; display: block; font-size: 13px; line-height: 17px; padding: 3px 0; color: #ababab; letter-spacing: 0; transition: color .2s; }
+#nav[data-nv="F"] .nv-w:hover, #nav[data-nv="F"] .nv-w.on { color: var(--ink); }
+#nav[data-nv="F"] .nv-w.on::before { content: ""; position: absolute; left: -12px; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); }
+#nav[data-nv="F"] .nv-cur { margin: 18px 0 8px; font-size: 13px; line-height: 17px; color: var(--ink); letter-spacing: 0; }
+#nav[data-nv="F"] .nv-toc { position: relative; padding: 0; margin: 0; }
+#nav[data-nv="F"] .nv-foot { margin-top: auto; display: flex; flex-direction: column; }
+
+/* G · the column introduces her (big words, the work grid carries the projects) */
+html:has(#nav[data-nv="G"]) { --side: 300px; }
+#nav[data-nv="G"] .nv-about { margin-top: 64px; }
+#nav[data-nv="G"] .nv-big { font-size: 26px; line-height: 31px; letter-spacing: -0.01em; font-weight: 400 !important; }
+#nav[data-nv="G"] .nv-sub { margin-top: 14px; font-size: 13px; line-height: 18px; color: var(--faint); letter-spacing: 0; }
+#nav[data-nv="G"] .nv-back { margin-top: 0; margin-bottom: 18px; }
+#nav[data-nv="G"] .nv-proj.nv-about { margin-top: 64px; }
+#nav[data-nv="G"] .nv-toc { position: relative; margin-top: 32px; padding: 0; }
+#nav[data-nv="G"] .nv-toc a { font-size: 15px; line-height: 22px; padding: 0; color: #c2c2c2; letter-spacing: 0; }
+#nav[data-nv="G"] .nv-toc a.on, #nav[data-nv="G"] .nv-toc a:hover { color: var(--ink); }
+#nav[data-nv="G"] .nv-foot { margin-top: auto; display: flex; gap: 16px; font-size: 13px; line-height: 17px; letter-spacing: 0; }
+#nav[data-nv="G"] .nv-foot + .nk-clock { margin-top: 14px; }
+#nav[data-nv="G"] .nv-foot a:hover { opacity: .45; }
 </style>
 </head>
 <body>
@@ -3147,7 +3192,30 @@ function run(){
     const top = `<div class="n-top"><div><a class="n-me" href="#work">Dakota Shao</a></div><button class="n-menu" type="button" aria-expanded="false">Menu</button></div>`;
     const links3 = `<nav class="nk-big"><a href="#work">Work</a><a href="mailto:wenqiushao@gmail.com">Email</a><a href="https://www.linkedin.com/in/dakotashao" target="_blank" rel="noopener">LinkedIn</a><a href="https://dakotashao.com" target="_blank" rel="noopener">Portfolio</a></nav>`;
     const secs = p ? sections(p) : [];
-    if (p) {
+    const GROUPS = [['Projects', ['btob', 'hourberry', 'wildlink', 'echos']], ['Coursework', ['interfaces', 'type3', 'booklets', 'typography']]];
+    const bySlug = Object.fromEntries(PROJECTS.map((q) => [q.slug, q]));
+    const contact = `<div class="nv-grp"><p class="nv-lab">Contact</p><a class="nv-row" href="mailto:wenqiushao@gmail.com">Email<i>↗</i></a><a class="nv-row" href="https://www.linkedin.com/in/dakotashao" target="_blank" rel="noopener">LinkedIn<i>↗</i></a><a class="nv-row" href="https://dakotashao.com" target="_blank" rel="noopener">Portfolio<i>↗</i></a></div>`;
+    if (NV === 'E') {
+      // app sidebar: grouped, one row per item, the open project unfolds its sections in place of nothing else
+      nav.innerHTML = top + `<div class="nv-app">${GROUPS.map(([g, sl]) => `<div class="nv-grp"><p class="nv-lab">${g}</p>${sl.map((k) => { const q = bySlug[k]; return `<a class="nv-row${q === p ? ' on' : ''}" href="#${q.slug}"><img src="${q.thumb}" alt="">${q.name}</a>`; }).join('')}</div>`).join('')}${contact}</div>`;
+      if (p) nav.innerHTML = top + `<div class="nv-app nv-proj"><a class="nv-row nv-backrow" href="#work"><span>←</span>All work</a><div class="nv-grp"><p class="nv-lab">${p.name}</p>${secs.length ? `<nav class="nk-toc nv-toc"><i class="nk-ind"></i>${secs.map((s) => `<a class="nv-row" href="#${p.slug}" data-t="sec-${slugify(s)}">${s}</a>`).join('')}</nav>` : ''}</div>${contact}</div>`;
+      nav.dataset.nv = NV;
+    } else if (NV === 'F') {
+      // quiet rail: tiny grey words, a dot marks where you are
+      const L = (href, t, on) => `<a class="nv-w${on ? ' on' : ''}" href="${href}">${t}</a>`;
+      nav.innerHTML = top + `<p class="nv-tag">Interaction designer<br>ArtCenter '26</p>` + (p
+        ? `<div class="nv-rail nv-proj">${L('#work', '← All work')}<p class="nv-cur">${p.name}</p>${secs.length ? `<nav class="nk-toc nv-toc"><i class="nk-ind"></i>${secs.map((s) => `<a class="nv-w" href="#${p.slug}" data-t="sec-${slugify(s)}">${s}</a>`).join('')}</nav>` : ''}</div>`
+        : `<div class="nv-rail">${PROJECTS.map((q) => L('#' + q.slug, q.name)).join('')}</div>`)
+        + `<div class="nv-foot">${L('mailto:wenqiushao@gmail.com', 'Email')}${L('https://www.linkedin.com/in/dakotashao', 'LinkedIn')}${L('https://dakotashao.com', 'Portfolio')}</div>`;
+      nav.dataset.nv = NV;
+    } else if (NV === 'G') {
+      // the column introduces her; projects live in the work grid, inside a project the column becomes that project
+      nav.innerHTML = top + (p
+        ? `<div class="nv-proj nv-about"><a class="nv-back" href="#work"><span>←</span> All work</a><h2 class="nv-big">${p.name}</h2><p class="nv-sub">${p.cat2 || p.type} · ${p.year}</p>${secs.length ? `<nav class="nk-toc nv-toc"><i class="nk-ind"></i>${secs.map((s) => `<a href="#${p.slug}" data-t="sec-${slugify(s)}">${s}</a>`).join('')}</nav>` : ''}</div>`
+        : `<div class="nv-about"><p class="nv-big">I build prototypes, make fun things, and make sense of a mess.</p><p class="nv-sub">Interaction designer, ArtCenter '26. Bilingual in English and Chinese.</p></div>`)
+        + `<div class="nv-foot"><a href="mailto:wenqiushao@gmail.com">Email</a><a href="https://www.linkedin.com/in/dakotashao" target="_blank" rel="noopener">LinkedIn</a><a href="https://dakotashao.com" target="_blank" rel="noopener">Portfolio</a></div><p class="nk-clock" id="clock"></p>`;
+      nav.dataset.nv = NV;
+    } else if (p) {
       nav.innerHTML = top + `<div class="nv-proj">
         <a class="nv-back" href="#work"><span>←</span> All work</a>
         ${NV === 'D' ? `<a class="nv-pic" href="#work"><img src="${p.thumb}" alt=""></a>` : ''}
@@ -3159,6 +3227,7 @@ function run(){
         <p class="nk-clock" id="clock"></p>`;
     }
     nav.dataset.nv = NV;
+    if (!nav.querySelector('#clock')) nav.insertAdjacentHTML('beforeend', '<p class="nk-clock" id="clock" hidden></p>');
     nav.querySelector('.n-menu').addEventListener('click', (e) => { const o = nav.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); e.currentTarget.textContent = o ? 'Close' : 'Menu'; });
     const head = nav.querySelector('.nk-head');
     if (head) head.addEventListener('click', (e) => { e.preventDefault(); tocShut = !tocShut; const c = head.parentElement; c.classList.toggle('shut', tocShut); head.setAttribute('aria-expanded', !tocShut); });
